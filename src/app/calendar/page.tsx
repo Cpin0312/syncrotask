@@ -35,7 +35,8 @@ export default function CalendarPage() {
     priority: "Mid",
     progress: 0,
     startDate: new Date(),
-    dueDate: new Date(new Date().setDate(new Date().getDate() + 7)),
+    // dueDate: new Date(new Date().setDate(new Date().getDate() + 7)),
+    dueDate: new Date(),
   };
 
   const [newTask, setNewTask] = useState<Partial<Task>>(defaultTask);
@@ -120,7 +121,7 @@ export default function CalendarPage() {
 
   return (
     <div className="md:p-4 w-full max-w-lg mx-auto flex-1 flex flex-col h-full relative">
-      
+
       {/* Fixed top calendar section matching iPhone style implicitly */}
       <div className="bg-slate-900 md:border md:border-slate-800 md:rounded-3xl shadow-xl flex-shrink-0 relative z-20">
         <header className="flex justify-between items-center p-4">
@@ -177,13 +178,13 @@ export default function CalendarPage() {
                   className={cn(
                     "w-8 h-8 flex items-center justify-center rounded-full text-[15px] font-medium transition-all",
                     isSelected ? "bg-white text-slate-900 shadow-md font-bold" :
-                    today ? "text-indigo-400 font-bold bg-indigo-500/10" :
-                    "text-slate-200 group-hover:bg-slate-800/80"
+                      today ? "text-indigo-400 font-bold bg-indigo-500/10" :
+                        "text-slate-200 group-hover:bg-slate-800/80"
                   )}
                 >
                   {format(day, "d")}
                 </div>
-                
+
                 {/* Event Dots underneath the day */}
                 <div className="flex gap-0.5 mt-0.5">
                   {dayTasks.slice(0, 3).map((t, i) => (
@@ -192,7 +193,7 @@ export default function CalendarPage() {
                       className={cn(
                         "w-1 h-1 rounded-full",
                         t.priority === "High" ? "bg-red-400" :
-                        t.status === "Done" ? "bg-slate-600" : "bg-indigo-400"
+                          t.status === "Done" ? "bg-slate-600" : "bg-indigo-400"
                       )}
                     />
                   ))}
@@ -243,7 +244,7 @@ export default function CalendarPage() {
                 <div className={cn(
                   "absolute left-0 top-0 bottom-0 w-1",
                   task.priority === "High" ? "bg-red-500" :
-                  task.priority === "Mid" ? "bg-amber-500" : "bg-indigo-500"
+                    task.priority === "Mid" ? "bg-amber-500" : "bg-indigo-500"
                 )} />
 
                 <div className="flex items-start gap-3 w-full ml-1">
