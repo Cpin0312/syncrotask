@@ -21,7 +21,7 @@ export default function DashboardPage() {
   const completionRate = tasks.length > 0 ? Math.round((tasks.filter(t => t.status === "Done").length / tasks.length) * 100) : 0;
 
   return (
-    <div className="p-4 md:p-8 w-full max-w-7xl mx-auto space-y-6 md:space-y-8">
+    <div className="p-4 md:p-8 w-full max-w-7xl mx-auto space-y-6 md:space-y-8 pb-32">
       <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/50 p-5 md:p-6 rounded-3xl border border-slate-800/80 shadow-2xl backdrop-blur-xl gap-4">
         <div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-200 to-indigo-400">

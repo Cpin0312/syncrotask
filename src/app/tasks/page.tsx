@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTasks } from "@/hooks/useTasks";
 import { Task, TaskPriority, TaskStatus } from "@/types";
+import { TaskModal } from "@/components/tasks/TaskModal";
 import { Loader2, Plus, Calendar as CalendarIcon, CheckCircle2, Circle, Flame, ArrowRight, Trash2, X } from "lucide-react";
 import { format, isToday } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -108,7 +109,7 @@ export default function TasksPage() {
         </button>
       </header>
 
-      <div className="flex-1 overflow-x-hidden overflow-y-auto pb-6 custom-scrollbar">
+      <div className="flex-1 overflow-x-hidden overflow-y-auto pb-32 custom-scrollbar">
         {tasks.length === 0 && (
           <div className="text-center py-20 text-slate-500 flex flex-col items-center justify-center bg-slate-900/30 rounded-3xl border border-slate-800/50 border-dashed m-1">
             <CheckCircle2 className="w-16 h-16 mb-4 opacity-20 text-indigo-400" />
@@ -199,133 +200,15 @@ export default function TasksPage() {
         </div>
       </div>
 
-      {/* Modern Card Modal Form */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm sm:p-4 animate-in fade-in duration-200">
-          <div className="bg-slate-900 border border-slate-800 sm:rounded-3xl rounded-t-3xl w-full max-w-lg shadow-2xl animate-in slide-in-from-bottom flex flex-col max-h-[90vh]">
-            <div className="flex justify-between items-center p-6 border-b border-slate-800/60 shrink-0">
-              <h2 className="text-xl font-extrabold text-white">
-                {editingTaskId ? "Edit Task" : "New Task"}
-              </h2>
-              <div className="flex items-center space-x-2">
-                {editingTaskId && (
-                  <button 
-                    type="button"
-                    onClick={(e) => { handleDelete(editingTaskId, e); setIsModalOpen(false); }}
-                    className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/10 rounded-xl transition-colors sm:hidden"
-                  >
-                    <Trash2 className="w-5 h-5" />
-                  </button>
-                )}
-                <button onClick={() => setIsModalOpen(false)} className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors rounded-xl">
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-            
-            <form onSubmit={handleSaveTask} className="p-6 space-y-5 overflow-y-auto flex-1">
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ms-1">Title</label>
-                <input
-                  type="text"
-                  required
-                  value={newTask.title}
-                  onChange={(e) => setNewTask({ ...newTask, title: e.target.value })}
-                  className="w-full bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-2xl px-5 py-3.5 text-slate-100 font-medium focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all"
-                  placeholder="e.g. Schedule team meeting"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ms-1">Description</label>
-                <textarea
-                  value={newTask.description}
-                  onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
-                  className="w-full bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-2xl px-5 py-3.5 text-slate-100 text-sm focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all min-h-[100px] resize-none"
-                  placeholder="Notes, links, or details..."
-                />
-              </div>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ms-1">Start</label>
-                  <input
-                    type="date"
-                    value={formatDateValue(newTask.startDate)}
-                    onChange={(e) => handleDateChange("startDate", e.target.value)}
-                    className="w-full bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-4 py-3 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ms-1">Due</label>
-                  <input
-                    type="date"
-                    value={formatDateValue(newTask.dueDate)}
-                    onChange={(e) => handleDateChange("dueDate", e.target.value)}
-                    className="w-full bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-4 py-3 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ms-1">Priority</label>
-                  <div className="relative">
-                    <select
-                      value={newTask.priority}
-                      onChange={(e) => setNewTask({ ...newTask, priority: e.target.value as TaskPriority })}
-                      className="w-full appearance-none bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-4 py-3 pr-10 text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                    >
-                      <option value="Low">Low</option>
-                      <option value="Mid">Medium</option>
-                      <option value="High">High ⚠️</option>
-                    </select>
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ms-1">Status</label>
-                  <select
-                    value={newTask.status}
-                    onChange={(e) => setNewTask({ ...newTask, status: e.target.value as TaskStatus })}
-                    className="w-full appearance-none bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-4 py-3 pr-10 text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                  >
-                    <option value="Todo">Todo</option>
-                    <option value="InProgress">In Progress</option>
-                    <option value="Done">Done</option>
-                  </select>
-                </div>
-              </div>
-
-              {newTask.status !== "Done" && (
-                <div>
-                  <div className="flex justify-between items-center mb-2 ms-1">
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">Progress</label>
-                    <span className="text-xs font-bold text-indigo-400">{newTask.progress}%</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="5"
-                    value={newTask.progress}
-                    onChange={(e) => setNewTask({ ...newTask, progress: Number(e.target.value) })}
-                    className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500"
-                  />
-                </div>
-              )}
-
-            </form>
-            <div className="p-4 md:p-6 border-t border-slate-800/60 shrink-0 bg-slate-900/50 sm:rounded-b-3xl">
-              <button
-                type="submit"
-                onClick={handleSaveTask}
-                className="w-full py-4 bg-indigo-500 hover:bg-indigo-600 text-white rounded-2xl transition-all active:scale-[0.98] shadow-xl shadow-indigo-500/20 font-extrabold text-base flex justify-center items-center"
-              >
-                {editingTaskId ? "Save Changes" : "Create Task"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <TaskModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSaveTask}
+        onDelete={handleDelete}
+        task={newTask}
+        setTask={setNewTask}
+        editingTaskId={editingTaskId}
+      />
     </div>
   );
 }
