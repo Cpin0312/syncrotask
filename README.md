@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SyncroTask - SaaS Task Management
+
+SyncroTask is a modern, responsive, and robust SaaS web application for managing tasks, tracking progress, and visualizing deadlines through intuitive dashboards and calendars. Built with Next.js 15, Tailwind CSS v4, and Firebase.
+
+## Features
+
+- **Authentication**: Secure login and signup with Email/Password and Google Auth using Firebase Authentication.
+- **Task Management**: Create, read, update, and delete tasks. Set titles, descriptions, status (Todo, InProgress, Done), priority (Low, Mid, High), progress percentages, and due dates.
+- **Interactive Calendar**: Visualize deadlines across the month. Click dates or view daily workloads at a glance.
+- **Dashboard Overview**: Get KPIs on completion rates, due today, and overdue tasks.
+- **Real-time Sync**: Changes sync instantly across devices with Firestore.
+- **Beautiful UI**: Modern, sleek dark mode aesthetics developed with Tailwind CSS and Lucide React.
 
 ## Getting Started
 
-First, run the development server:
+### 1. Prerequisites
+- Node.js (>= 18.x)
+- npm or pnpm
+- A Firebase project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 2. Firebase Configuration
+1. Go to your [Firebase Console](https://console.firebase.google.com/)
+2. Create a new Web App to get your Firebase config
+3. Go to Authentication and enable "Email/Password" and "Google" providers
+4. Go to Firestore Database, create one, and update the rules:
+```text
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tasks/{document} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null;
+    }
+  }
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Setup Environment Variables
+Clone the `.env.local.example` into `.env.local` and add your Firebase credentials:
+```bash
+cp .env.local.example .env.local
+```
+Fill in the `NEXT_PUBLIC_FIREBASE_*` variables.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Install Dependencies
+```bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Run the Local Development Server
+```bash
+npm run dev
+```
+Navigate to `http://localhost:3000` in your web browser.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+This application is fully compatible with [Vercel](https://vercel.com/). You can import your Git repository to Vercel and add your environment variables to deploy it to production automatically.
