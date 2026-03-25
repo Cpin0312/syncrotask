@@ -261,7 +261,13 @@ export default function CalendarPage() {
 
                   <div className="flex-1 min-w-0">
                     <h3 className={cn("text-[15px] font-bold truncate", task.status === "Done" ? "text-slate-400 line-through" : "text-white")}>
-                      {task.title}
+                      {task.title}                      <span
+                        className={cn(
+                          "px-2 py-0.5 rounded-md uppercase tracking-wider text-[11px] font-bold text-slate-400"
+                        )}
+                      >
+                        {task.status}
+                      </span>
                     </h3>
                     <div className="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-2">
                       <span
@@ -272,7 +278,22 @@ export default function CalendarPage() {
                       >
                         {task.priority}
                       </span>
-                      {task.description && <span className="truncate max-w-[120px]">{task.description}</span>}
+                      {task.dueDate && (
+                        <div className="flex items-center bg-slate-800/50 px-2 py-1 rounded-md text-slate-300 font-medium">
+                          <CalendarIcon className="w-3.5 h-3.5 mr-1.5 text-indigo-400" />
+                          {isToday(task.dueDate) ? <span className="text-red-400">Today</span> : format(task.dueDate, "yyyy/MM/dd")}
+                        </div>
+                      )}
+
+                      {task.progress > 0 && task.status !== "Done" && (
+                        <div className="flex items-center gap-2 max-w-[100px] w-full ml-auto sm:ml-0">
+                          <div className="flex-1 bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                            <div className="bg-indigo-500 h-full rounded-full" style={{ width: `${task.progress}%` }} />
+                          </div>
+                          <span className="text-[10px] font-bold text-slate-500 w-6">{task.progress}%</span>
+                        </div>
+                      )}
+                      {/* {task.description && <span className="truncate max-w-[120px]">{task.description}</span>} */}
                     </div>
                   </div>
                 </div>

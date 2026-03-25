@@ -20,7 +20,8 @@ export default function TasksPage() {
     priority: "Mid",
     progress: 0,
     startDate: new Date(),
-    dueDate: new Date(new Date().setDate(new Date().getDate() + 7)),
+    // dueDate: new Date(new Date().setDate(new Date().getDate() + 7)),
+    dueDate: new Date(),
   };
 
   const [newTask, setNewTask] = useState<Partial<Task>>(defaultTask);
@@ -165,11 +166,11 @@ export default function TasksPage() {
                   </div>
 
                   <div className="flex items-center text-xs text-slate-400/80 gap-3">
-                    {task.description && (
+                    {/* {task.description && (
                       <span className="hidden md:inline-block max-w-[200px] truncate mr-2">
                         {task.description}
                       </span>
-                    )}
+                    )} */}
                     {task.dueDate && (
                       <div className="flex items-center bg-slate-800/50 px-2 py-1 rounded-md text-slate-300 font-medium">
                         <CalendarIcon className="w-3.5 h-3.5 mr-1.5 text-indigo-400" />
