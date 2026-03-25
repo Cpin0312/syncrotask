@@ -49,15 +49,15 @@ export default function CalendarPage() {
   }
 
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-8 flex flex-col h-full">
-      <header className="flex justify-between items-center bg-slate-900/50 p-6 rounded-2xl border border-slate-800 shadow-xl backdrop-blur-sm shrink-0">
+    <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-4 md:space-y-8 flex flex-col h-full overflow-hidden">
+      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/50 p-4 md:p-6 rounded-2xl border border-slate-800 shadow-xl backdrop-blur-sm shrink-0 gap-4">
         <div>
           <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
             Calendar
           </h1>
           <p className="text-slate-400 mt-1">Visualize your deadlines.</p>
         </div>
-        <div className="flex items-center space-x-4 bg-slate-950 px-4 py-2 rounded-xl border border-slate-800">
+        <div className="flex items-center space-x-2 md:space-x-4 bg-slate-950 px-2 md:px-4 py-2 rounded-xl border border-slate-800 w-full sm:w-auto justify-between sm:justify-center">
           <button onClick={prevMonth} className="p-2 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-white transition-colors">
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -73,12 +73,15 @@ export default function CalendarPage() {
       <div className="flex-1 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col min-h-0">
         <div className="grid grid-cols-7 border-b border-slate-800 shrink-0">
           {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((dayName) => (
-            <div key={dayName} className="p-4 text-center text-sm font-semibold text-slate-400 uppercase tracking-wider">
+            <div key={dayName} className="p-2 md:p-4 text-center text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-wider">
               {dayName}
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-7 flex-1 auto-rows-[minmax(120px,1fr)]">
+        <div 
+          className="grid grid-cols-7 flex-1"
+          style={{ gridTemplateRows: `repeat(${calendarDays.length / 7}, minmax(0, 1fr))` }}
+        >
           {calendarDays.map((day, idx) => {
             const dayTasks = getTasksForDay(day);
             const isCurrentMonth = isSameMonth(day, monthStart);

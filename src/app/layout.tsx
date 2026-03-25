@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { AuthWrapper } from "@/components/auth/AuthWrapper";
-import { Sidebar } from "@/components/layout/Sidebar";
+import { AppLayout } from "@/components/layout/AppLayout";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -22,12 +22,9 @@ export default function RootLayout({
       <body className={`${inter.className} bg-slate-950 text-slate-50 antialiased`}>
         <AuthProvider>
           <AuthWrapper>
-            <div className="h-screen flex overflow-hidden">
-              <Sidebar />
-              <main className="flex-1 overflow-y-auto bg-slate-950/50 backdrop-blur-xl transition-all duration-300">
-                {children}
-              </main>
-            </div>
+            <AppLayout>
+              {children}
+            </AppLayout>
           </AuthWrapper>
         </AuthProvider>
       </body>
