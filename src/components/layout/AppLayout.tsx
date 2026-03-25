@@ -30,7 +30,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         />
       )}
 
-      <main className="flex-1 overflow-y-auto bg-slate-950/50 backdrop-blur-xl transition-all duration-300 relative">
+      <main className="flex-1 flex flex-col overflow-y-auto bg-slate-950/50 backdrop-blur-xl transition-all duration-300 relative">
         {user && (
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -44,7 +44,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             {isSidebarOpen && <X className="w-5 h-5 md:hidden" />}
           </button>
         )}
-        <div className="h-full">
+        <div className={cn("flex-1 flex flex-col min-h-0", user ? (isSidebarOpen ? "pt-20 md:pt-0" : "pt-20 lg:pt-0") : "")}>
           {children}
         </div>
       </main>

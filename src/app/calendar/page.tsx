@@ -49,8 +49,8 @@ export default function CalendarPage() {
   }
 
   return (
-    <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-4 md:space-y-8 flex flex-col h-full overflow-hidden">
-      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/50 p-4 md:p-6 rounded-2xl border border-slate-800 shadow-xl backdrop-blur-sm shrink-0 gap-4">
+    <div className="p-4 md:p-8 w-full max-w-7xl mx-auto space-y-4 md:space-y-6">
+      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/50 p-4 md:p-6 rounded-2xl border border-slate-800 shadow-xl backdrop-blur-sm gap-4">
         <div>
           <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
             Calendar
@@ -70,18 +70,18 @@ export default function CalendarPage() {
         </div>
       </header>
 
-      <div className="flex-1 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col min-h-0">
-        <div className="grid grid-cols-7 border-b border-slate-800 shrink-0">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+        {/* Day Headers */}
+        <div className="grid grid-cols-7 border-b border-slate-800 bg-slate-950/20">
           {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((dayName) => (
-            <div key={dayName} className="p-2 md:p-4 text-center text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-wider">
+            <div key={dayName} className="p-2 md:p-3 text-center text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-wider">
               {dayName}
             </div>
           ))}
         </div>
-        <div 
-          className="grid grid-cols-7 flex-1"
-          style={{ gridTemplateRows: `repeat(${calendarDays.length / 7}, minmax(0, 1fr))` }}
-        >
+
+        {/* Days Grid - Natural flow with fixed minimum height per cell to ensure visibility */}
+        <div className="grid grid-cols-7">
           {calendarDays.map((day, idx) => {
             const dayTasks = getTasksForDay(day);
             const isCurrentMonth = isSameMonth(day, monthStart);
@@ -90,15 +90,15 @@ export default function CalendarPage() {
               <div
                 key={day.toString()}
                 className={cn(
-                  "border-r border-b border-slate-800/50 p-2 overflow-hidden transition-colors hover:bg-slate-800/20",
+                  "border-r border-b border-slate-800/50 p-1 md:p-2 transition-colors hover:bg-slate-800/20 min-h-[60px] md:min-h-[100px]",
                   !isCurrentMonth && "bg-slate-950/50 opacity-50",
                   idx % 7 === 6 && "border-r-0"
                 )}
               >
-                <div className="flex items-center justify-between px-2 pt-1">
+                <div className="flex items-center justify-between mb-1">
                   <span
                     className={cn(
-                      "text-sm font-medium w-8 h-8 flex items-center justify-center rounded-full transition-transform",
+                      "text-xs md:text-sm font-medium w-6 h-6 md:w-8 md:h-8 flex items-center justify-center rounded-full transition-transform",
                       isToday(day)
                         ? "bg-indigo-500 text-white shadow-lg shadow-indigo-500/30 font-bold scale-110"
                         : "text-slate-300"
@@ -106,23 +106,22 @@ export default function CalendarPage() {
                   >
                     {format(day, "d")}
                   </span>
-                  {dayTasks.length > 0 && (
-                    <span className="text-xs font-semibold text-slate-500">{dayTasks.length}</span>
-                  )}
                 </div>
-                <div className="mt-2 space-y-1 custom-scrollbar overflow-y-auto max-h-[80px]">
+                
+                {/* Simplified iPhone-like task dots on mobile, bars on desktop */}
+                <div className="flex flex-wrap gap-1 md:flex-col md:space-y-1">
                   {dayTasks.map((t) => (
                     <div
                       key={t.id}
                       className={cn(
-                        "text-xs px-2 py-1 rounded truncate transition-colors animate-in fade-in",
-                        t.status === "Done" ? "bg-slate-800 text-slate-500 line-through" :
-                        t.priority === "High" ? "bg-red-500/20 text-red-300 border border-red-500/20" :
-                        "bg-indigo-500/20 text-indigo-300 border border-indigo-500/20"
+                        "w-1.5 h-1.5 rounded-full md:w-auto md:h-auto md:text-[10px] md:font-medium md:px-1.5 md:py-0.5 md:rounded md:truncate transition-colors",
+                        t.status === "Done" ? "bg-slate-600 md:bg-slate-800 md:text-slate-500 md:line-through" :
+                        t.priority === "High" ? "bg-red-400 md:bg-red-500/20 md:text-red-300 md:border md:border-red-500/20" :
+                        "bg-indigo-400 md:bg-indigo-500/20 md:text-indigo-300 md:border md:border-indigo-500/20"
                       )}
                       title={t.title}
                     >
-                      {t.title}
+                      <span className="hidden md:inline">{t.title}</span>
                     </div>
                   ))}
                 </div>

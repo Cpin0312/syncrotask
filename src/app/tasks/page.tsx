@@ -3,15 +3,16 @@
 import { useState } from "react";
 import { useTasks } from "@/hooks/useTasks";
 import { Task, TaskPriority, TaskStatus } from "@/types";
-import { Loader2, Plus, Calendar as CalendarIcon, Clock, CheckCircle2, X, Trash2 } from "lucide-react";
+import { Loader2, Plus, Calendar as CalendarIcon, Clock, CheckCircle2, X, Trash2, Pencil } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 export default function TasksPage() {
   const { tasks, loading, addTask, updateTask, deleteTask } = useTasks();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
-  const [newTask, setNewTask] = useState<Partial<Task>>({
+  const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
+
+  const defaultTask: Partial<Task> = {
     title: "",
     description: "",
     status: "Todo",
@@ -19,14 +20,34 @@ export default function TasksPage() {
     progress: 0,
     startDate: new Date(),
     dueDate: new Date(new Date().setDate(new Date().getDate() + 7)),
-  });
+  };
 
-  const handleCreateTask = async (e: React.FormEvent) => {
+  const [newTask, setNewTask] = useState<Partial<Task>>(defaultTask);
+
+  const openNewTaskModal = () => {
+    setEditingTaskId(null);
+    setNewTask(defaultTask);
+    setIsModalOpen(true);
+  };
+
+  const openEditTaskModal = (task: Task) => {
+    setEditingTaskId(task.id);
+    setNewTask(task);
+    setIsModalOpen(true);
+  };
+
+  const handleSaveTask = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTask.title) return;
-    await addTask(newTask);
+    
+    if (editingTaskId) {
+      await updateTask(editingTaskId, newTask);
+    } else {
+      await addTask(newTask);
+    }
+    
     setIsModalOpen(false);
-    setNewTask({ ...newTask, title: "", description: "" });
+    setNewTask(defaultTask);
   };
 
   const handleDateChange = (field: "startDate" | "dueDate", value: string) => {
@@ -62,7 +83,7 @@ export default function TasksPage() {
   }
 
   return (
-    <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6 relative h-full flex flex-col">
+    <div className="p-4 md:p-8 w-full max-w-7xl mx-auto flex-1 flex flex-col space-y-6 h-full min-h-0 relative">
       <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/50 p-6 rounded-2xl border border-slate-800 shadow-xl backdrop-blur-sm gap-4">
         <div>
           <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
@@ -71,7 +92,7 @@ export default function TasksPage() {
           <p className="text-slate-400 mt-1">Manage your detailed tasks and progress.</p>
         </div>
         <button
-          onClick={() => setIsModalOpen(true)}
+          onClick={openNewTaskModal}
           className="flex items-center px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-lg transition-transform active:scale-95 shadow-lg shadow-indigo-500/20 w-full sm:w-auto justify-center"
         >
           <Plus className="w-5 h-5 mr-2" />
@@ -148,12 +169,20 @@ export default function TasksPage() {
                   <span className="truncate">{task.dueDate ? format(task.dueDate, "MMM d, yyyy") : "N/A"}</span>
                 </div>
 
-                <button
-                  onClick={() => deleteTask(task.id)}
-                  className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors ml-auto lg:opacity-0 lg:group-hover:opacity-100"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="ml-auto flex items-center space-x-1 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
+                  <button
+                    onClick={() => openEditTaskModal(task)}
+                    className="p-2 text-slate-500 hover:text-indigo-400 hover:bg-indigo-400/10 rounded-lg transition-colors"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => deleteTask(task.id)}
+                    className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -164,12 +193,14 @@ export default function TasksPage() {
         <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl animate-in fade-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center p-6 border-b border-slate-800">
-              <h2 className="text-xl font-bold text-white">Create New Task</h2>
+              <h2 className="text-xl font-bold text-white">
+                {editingTaskId ? "Edit Task" : "Create New Task"}
+              </h2>
               <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-white transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleCreateTask} className="p-6 space-y-4">
+            <form onSubmit={handleSaveTask} className="p-6 space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-400 mb-1">Title</label>
                 <input
@@ -250,7 +281,7 @@ export default function TasksPage() {
                   type="submit"
                   className="px-6 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-lg transition-transform active:scale-95 shadow-lg shadow-indigo-500/20"
                 >
-                  Create Task
+                  {editingTaskId ? "Save Changes" : "Create Task"}
                 </button>
               </div>
             </form>
