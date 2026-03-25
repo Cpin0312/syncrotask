@@ -40,13 +40,13 @@ export default function TasksPage() {
   const handleSaveTask = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTask.title) return;
-    
+
     if (editingTaskId) {
       await updateTask(editingTaskId, newTask);
     } else {
       await addTask(newTask);
     }
-    
+
     setIsModalOpen(false);
     setNewTask(defaultTask);
   };
@@ -94,12 +94,12 @@ export default function TasksPage() {
   return (
     <div className="p-4 md:p-8 w-full max-w-5xl mx-auto flex-1 flex flex-col space-y-6 h-full relative">
       <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/50 p-5 md:p-6 rounded-3xl border border-slate-800/80 shadow-2xl backdrop-blur-xl gap-4">
-        <div>
+        {/* <div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-200 to-indigo-400">
             My Tasks
           </h1>
           <p className="text-slate-400 font-medium mt-1">Tap to edit, check to complete.</p>
-        </div>
+        </div> */}
         <button
           onClick={openNewTaskModal}
           className="flex items-center px-6 py-3.5 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white rounded-2xl transition-all active:scale-[0.97] shadow-xl shadow-indigo-600/20 w-full sm:w-auto justify-center font-bold text-[15px]"
@@ -117,7 +117,7 @@ export default function TasksPage() {
             <p className="text-sm mt-1">Create a task to get started.</p>
           </div>
         )}
-        
+
         <div className="grid grid-cols-1 gap-3 md:gap-4 p-1">
           {tasks.map((task) => (
             <div
@@ -145,6 +145,13 @@ export default function TasksPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 mb-1">
                     <h3 className={cn("text-[17px] font-bold truncate", task.status === "Done" ? "text-slate-400 line-through" : "text-slate-100")}>
                       {task.title}
+                      <span
+                        className={cn(
+                          "px-2 py-0.5 rounded-md uppercase tracking-wider text-[11px] font-bold text-slate-400"
+                        )}
+                      >
+                        {task.status}
+                      </span>
                     </h3>
                     <span
                       className={cn(
@@ -156,7 +163,7 @@ export default function TasksPage() {
                       {task.priority}
                     </span>
                   </div>
-                  
+
                   <div className="flex items-center text-xs text-slate-400/80 gap-3">
                     {task.description && (
                       <span className="hidden md:inline-block max-w-[200px] truncate mr-2">
@@ -166,7 +173,7 @@ export default function TasksPage() {
                     {task.dueDate && (
                       <div className="flex items-center bg-slate-800/50 px-2 py-1 rounded-md text-slate-300 font-medium">
                         <CalendarIcon className="w-3.5 h-3.5 mr-1.5 text-indigo-400" />
-                        {isToday(task.dueDate) ? <span className="text-red-400">Today</span> : format(task.dueDate, "MMM d")}
+                        {isToday(task.dueDate) ? <span className="text-red-400">Today</span> : format(task.dueDate, "yyyy/MM/dd")}
                       </div>
                     )}
                     {task.progress > 0 && task.status !== "Done" && (

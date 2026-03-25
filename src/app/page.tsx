@@ -1,8 +1,8 @@
 "use client";
 
 import { useTasks } from "@/hooks/useTasks";
-import { Loader2, PlusCircle, CheckCircle, Clock, AlertTriangle } from "lucide-react";
-import { isToday, isPast, isFuture } from "date-fns";
+import { Loader2, PlusCircle, CheckCircle, Clock, AlertTriangle, Cpu } from "lucide-react";
+import { format, isToday, isPast, isFuture } from "date-fns";
 import { cn } from "@/lib/utils";
 
 export default function DashboardPage() {
@@ -22,14 +22,14 @@ export default function DashboardPage() {
 
   return (
     <div className="p-4 md:p-8 w-full max-w-7xl mx-auto space-y-6 md:space-y-8 pb-32">
-      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/50 p-5 md:p-6 rounded-3xl border border-slate-800/80 shadow-2xl backdrop-blur-xl gap-4">
+      {/* <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900/50 p-5 md:p-6 rounded-3xl border border-slate-800/80 shadow-2xl backdrop-blur-xl gap-4">
         <div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-200 to-indigo-400">
             Overview
           </h1>
           <p className="text-slate-400 font-medium mt-1">Here is the status of your tasks.</p>
         </div>
-      </header>
+      </header> */}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
         <div className="bg-indigo-500/10 border border-indigo-500/20 p-6 rounded-3xl relative overflow-hidden group hover:scale-[1.02] transition-transform shadow-xl shadow-indigo-500/5">
@@ -74,7 +74,7 @@ export default function DashboardPage() {
 
       <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-8 shadow-2xl">
         <h2 className="text-xl font-extrabold mb-6 flex items-center text-slate-100">
-          <PlusCircle className="w-6 h-6 mr-2 text-indigo-400" /> Recent Tasks
+          <Cpu className="w-6 h-6 mr-2 text-indigo-400" /> Recent Tasks
         </h2>
         {tasks.length === 0 ? (
           <div className="text-center py-10 text-slate-500">
@@ -96,12 +96,21 @@ export default function DashboardPage() {
                       className={cn(
                         "px-2 py-0.5 rounded-md uppercase tracking-wider",
                         task.status === "Done" ? "bg-emerald-500/10 text-emerald-400" :
-                        task.status === "InProgress" ? "bg-amber-500/10 text-amber-400" : "bg-slate-800 text-slate-400"
+                          task.status === "InProgress" ? "bg-amber-500/10 text-amber-400" : "bg-slate-800 text-slate-400"
                       )}
                     >
                       {task.status}
                     </span>
-                    <span className="uppercase tracking-wider">&bull; {task.priority}</span>
+                  </div>
+                  <div className="min-w-0 pr-4 text-[11px] font-bold text-slate-500 mt-1.5 flex items-center space-x-2 uppercase tracking-wider">
+                    <span>Priority : {task.priority}</span>
+                  </div>
+                  <div className="min-w-0 pr-4 text-[11px] font-bold text-slate-500 mt-1.5 flex items-center space-x-2 uppercase tracking-wider">
+                    {task.dueDate && (
+                      <span>
+                        Due Date: {format(task.dueDate, "yyyy/MM/dd")}
+                      </span>
+                    )}
                   </div>
                 </div>
                 {task.progress > 0 && task.status !== "Done" && (

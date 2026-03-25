@@ -100,7 +100,9 @@ export function TaskModal({
                 type="date"
                 value={formatDateValue(task.startDate)}
                 onChange={(e) => handleDateChange("startDate", e.target.value)}
-                className="w-full bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-[16px] sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                // className="w-full bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-[16px] sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full appearance-none bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 pr-8 text-[16px] sm:text-sm text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+
               />
             </div>
             <div>
@@ -111,7 +113,8 @@ export function TaskModal({
                 type="date"
                 value={formatDateValue(task.dueDate)}
                 onChange={(e) => handleDateChange("dueDate", e.target.value)}
-                className="w-full bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-[16px] sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                // className="w-full bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-[16px] sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full appearance-none bg-slate-950/50 border border-slate-800 hover:border-slate-700 focus:border-indigo-500 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 pr-8 text-[16px] sm:text-sm text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
               />
             </div>
           </div>
@@ -153,7 +156,7 @@ export function TaskModal({
             </div>
           </div>
 
-          {task.status !== "Done" && (
+          {(task.status !== "Done" && task.status !== "Todo") && (
             <div>
               <div className="flex justify-between items-center mb-2 ms-1">
                 <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">
